@@ -1,0 +1,11 @@
+# buf.gen.yaml
+version: v1
+plugins:
+  # Generates Go message and enum types
+  - plugin: buf.build/protocolbuffers/go:v1.31.0
+    out: gen/proto
+    opt: paths=source_relative
+  # Generates Go client and server stubs for gRPC
+  - plugin: buf.build/grpc/go:v1.3.0
+    out: gen/proto
+    opt: paths=source_relative
